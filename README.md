@@ -8,7 +8,7 @@
 
 - ➕ Add books
 - 🔎 Search books
-- 📖 Borrow books
+- 📖 Borrow and return books
 - 💾 JSON persistence in `data.json`
 
 ## Run

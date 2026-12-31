@@ -46,10 +46,19 @@ class Library:
                 return
         print("Book unavailable")
 
+    def return_book(self, title):
+        for book in self.books:
+            if book["title"] == title and book["borrowed"]:
+                book["borrowed"] = False
+                self.save_data()
+                print("Book returned")
+                return
+        print("No borrowed book with that title")
+
 library = Library()
 
 while True:
-    print("\n1.Add Book 2.Search Book 3.Borrow Book 4.Exit")
+    print("\n1.Add Book 2.Search Book 3.Borrow Book 4.Return Book 5.Exit")
     choice = input("Choose: ")
 
     if choice == "1":
@@ -59,4 +68,6 @@ while True:
     elif choice == "3":
         library.borrow_book(input("Title to borrow: "))
     elif choice == "4":
+        library.return_book(input("Title to return: "))
+    elif choice == "5":
         break
